@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

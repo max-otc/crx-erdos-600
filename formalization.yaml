@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "The Ruzsa–Szemerédi upper bound in Erdős Problem 600"
+  description: >-
+    A Lean 4 proof of the solved variant of Erdős Problem 600 recorded in Formal Conjectures as
+    erdos_600.variants.ruzsa_szemeredi_upper_bound. Let e(n, r) be the least e such that every graph
+    on n vertices with at least e edges, each edge in at least one triangle, has an edge in at least
+    r triangles. For every fixed r, e(n, r) = o(n^2). This is the theorem of Ruzsa and Szemerédi
+    (1978). The proof applies the triangle removal lemma of Mathlib to a graph with e(n, r) - 1
+    edges, each in at least one and at most r - 1 triangles. Parts (i) and (ii) of the problem are
+    open and are not claimed.
+  authors:
+    - "Max Guillabert"
+  responsible_maintainers:
+    - "Max Guillabert"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35"]
+sources:
+  - title: "Triple systems with no six points carrying three triangles"
+    authors: ["Imre Z. Ruzsa", "Endre Szemerédi"]
+    type: paper
+    location: "Combinatorics (Proc. Fifth Hungarian Colloq., Keszthely, 1976), Vol. II, Colloq. Math. Soc. János Bolyai 18 (1978), 939-945"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "The theorem e(n, r) = o(n^2) for every fixed r."
+  - title: "Some problems on finite and infinite graphs"
+    authors: ["Paul Erdős"]
+    type: paper
+    location: "Logic and combinatorics (Arcata, Calif., 1985), Contemp. Math. 65 (1987), 223-228"
+    relationship: background
+    note: "Source of the problem."
+  - title: "Erdős Problem 600"
+    authors: ["Thomas F. Bloom"]
+    type: other
+    location: "https://www.erdosproblems.com/600"
+    relationship: background
+    note: "The problem page. Parts (i) and (ii) are open."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/600.lean"
+    relationship: other
+    note: "Formal statement erdos_600.variants.ruzsa_szemeredi_upper_bound (Formal Conjectures pull request #3996, Zachary Feng). Challenge.lean copies it and its definitions, including SimpleGraph.trianglesContaining from FormalConjecturesForMathlib, over Mathlib alone."
+  - id: "https://lefttosolve.com/p/Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound"
+    relationship: independent
+    note: "The first Lean proof of the same statement, by Left to Solve user senamakel on 2026-11-27 (lefttosolve2/open-math-agents, proofs/Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound.lean). This development is independent of it."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Triangle/Removal.lean"
+    relationship: builds-on
+    note: "SimpleGraph.triangle_removal, the triangle removal lemma, by Yaël Dillies and Bhavik Mehta."
+status:
+  scope: "erdos_600.variants.ruzsa_szemeredi_upper_bound only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "Erdos600.erdos_600.variants.ruzsa_szemeredi_upper_bound"
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "The Lean development was written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+  notes: "The theorem is classical. No human mathematician has reviewed this Lean development."
+fidelity:
+  divergences: >-
+    None. Challenge.lean copies the Formal Conjectures definitions and statement. The Formal
+    Conjectures attribute line is omitted.
+review:
+  status: agent-reviewed
+  notes: "Lean kernel check on 2026-12-03 (Lean v4.35.0, Mathlib 56a00585): Solution has no sorry and uses only propext, Classical.choice and Quot.sound; the fully elaborated types of the theorem and of the three definitions are identical in Challenge and Solution. An independent AI reader compared Challenge.lean with the Formal Conjectures source and found no difference in meaning. Palomar's own Comparator check follows submission. No human referee has reviewed the Lean development."
+acknowledgements: >-
+  Ruzsa and Szemerédi for the theorem; the Formal Conjectures authors for the statement; Yaël Dillies
+  and Bhavik Mehta for the triangle removal lemma in Mathlib; Left to Solve user senamakel for the
+  first Lean proof of this statement. Research process run by CRX (https://crxfx.com).
